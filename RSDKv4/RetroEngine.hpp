@@ -198,7 +198,7 @@ typedef unsigned int uint;
 #define GL_COLOR_ATTACHMENT0   GL_COLOR_ATTACHMENT0_EXT
 #define GL_FRAMEBUFFER_BINDING GL_FRAMEBUFFER_BINDING_EXT
 #else
-#include <GL/glew.h>
+//#include <GL/glew.h>
 #endif
 #endif
 
