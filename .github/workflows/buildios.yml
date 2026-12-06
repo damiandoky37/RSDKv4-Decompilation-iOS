@@ -1,22 +1,14 @@
 name: Build iOS IPA
-
-on:  [workflow_dispatch, push ]
+#on: [workflow_dispatch, push]
 jobs:
   build:
-     runs-on: macos-latest
-     steps:
+    runs-on: macos-latest
+    steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
-      - run: mkdir -p dependencies/ios && touch dependencies/ios/Data.rsdk       
-      #- run: sed -i '' 's|(RETRO_OSX)|(RETRO_iOS)|g' RSDKv4/RetroEngine.hpp
-      #- run: sed -i '' 's|GL/glew.h|OpenGLES/ES1/gl.h|g' RSDKv4/RetroEngine.hpp
-      #- run: sed -i '' 's|OpenGL/gl.h|OpenGLES/ES1/gl.h|g' RSDKv4/RetroEngine.hpp
-      #- run: sed -i '' 's|SDL2/SDL.h|SDL.h|g' RSDKv4/RetroEngine.hpp
-      #- run: perl -pi -e 's|OpenGL/(gl(?:ext)?\.h)|OpenGLES/ES1/$1|g' RSDKv4/RetroEngine.hpp
-      - run: xcodebuild -project "RSDKv4 ios.xcodeproj" -alltargets -configuration Release -sdk iphoneos SYMROOT=build CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO build
-      - run: mkdir -p Payload && cp -r "$(find build/Release-iphoneos -name "*.app" | head -n 1)" Payload/ && zip -r RSDKv4-unsigned.ipa Payload
-      - uses: actions/upload-artifact@v4
-        with:
-          name: RSDKv4-iOS-IPA
-          path: RSDKv4-unsigned.ipa
+        with: submodules: recursive
+
+      - name: Build iOS dependencies [sdl2 ogg vorbis tinyxmL2]
+        run: |
+          mkdir - p deps-src deps=install/include deps-install/lib dependencies/ios
+          touch dependencies/ios/Data.rsdk
+          IOS_SDK=$(xcrun --sdk iphoneos --show-sdk-path)
