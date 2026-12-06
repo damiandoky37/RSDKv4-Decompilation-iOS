@@ -76,7 +76,7 @@ typedef unsigned int uint;
 #endif
 
 #elif defined __APPLE__
-#if __IPHONEOS__
+#if 1
 #define RETRO_PLATFORM   (RETRO_iOS)
 #define RETRO_DEVICETYPE (RETRO_MOBILE)
 #else
