@@ -6,8 +6,6 @@ jobs:
      runs-on: macos-latest
      steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
       - run: mkdir -p dependencies/ios && touch dependencies/ios/Data.rsdk       
       - run: sed -i '' 's|(RETRO_OSX)|(RETRO_iOS)|g' RSDKv4/RetroEngine.hpp
       - run: sed -i '' 's|GL/glew.h|OpenGLES/ES1/gl.h|g' RSDKv4/RetroEngine.hpp
@@ -18,5 +16,5 @@ jobs:
       - run: mkdir -p Payload && cp -r "$(find build/Release-iphoneos -name "*.app" | head -n 1)" Payload/ && zip -r RSDKv4-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-         name: RSDKv4-iOS-IPA
-         path: RSDKv4-unsigned.ipa
+          name: RSDKv4-iOS-IPA
+          path: RSDKv4-unsigned.ipa
