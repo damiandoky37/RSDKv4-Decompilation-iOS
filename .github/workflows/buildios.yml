@@ -10,7 +10,7 @@ jobs:
 
       #- name: "build dependencies [sdl2 ogg vorbis tinyxmL2]"
       - run: |
-          mkdir - p deps-src deps=install/include deps-install/lib dependencies/ios
+          mkdir -p deps-src deps=install/include deps-install/lib dependencies/ios
           touch dependencies/ios/Data.rsdk
           IOS_SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           CMAKE_IS="-DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=$IOS_SDK -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DCMAKE_INSTALL_PREFIX=$PWD/deps-install -DBUILD_SHARED_LIBS=OFF"
