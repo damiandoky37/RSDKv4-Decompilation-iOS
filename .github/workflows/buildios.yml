@@ -5,7 +5,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-        with: submodules: recursive
+        with:
+          submodules: recursive
 
       #- name: "build dependencies [sdl2 ogg vorbis tinyxmL2]"
       - run: |
