@@ -29,7 +29,7 @@ jobs:
 
       #- name: "build the app [or ipa, i dont know]"
       - run: |
-          cp -r deps-install/include/* dependencies/ios/
+          cp -r deps-install/include/* dependencies/ios/ 2>/dev/null || true
           cp -r deps-install/include/SDL2/* dependencies/ios/
           sed -i '' 's|#if __IPHONEOS__| #if 1|g' RSDKv4/RetroEngine.hpp
           sed -i '' 's|<Vorbis/vorbisfile.h>|<vorbis/vorbisfile.h|g' RSDKv4/RetroEngine.hpp
