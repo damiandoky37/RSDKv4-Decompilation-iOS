@@ -13,7 +13,7 @@ jobs:
           mkdir -p deps-src deps-install/include deps-install/lib dependencies/ios
           touch dependencies/ios/Data.rsdk
           IOS_SDK=$(xcrun --sdk iphoneos --show-sdk-path)
-          CMAKE_IS="-DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=$IOS_SDK -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DCMAKE_INSTALL_PREFIX=$PWD/deps-install -DBUILD_SHARED_LIBS=OFF"
+          CMAKE_IOS="-DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=$IOS_SDK -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DCMAKE_INSTALL_PREFIX=$PWD/deps-install -DBUILD_SHARED_LIBS=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 
           git clone --depth 1 --branch release-2.30.10 https://github.com/libsdl-org/SDL.git deps-src/SDL2
           cmake-S deps-src/SDL2 -B deps-src/SDL2/build $CMAKE_IOS -DSDL_TEST=OFF && cmake --build deps-src/SDL2/ build -j4 && cmake --install deps-src/SDL2/build
