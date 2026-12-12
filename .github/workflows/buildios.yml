@@ -33,7 +33,8 @@ jobs:
           cp -r deps-install/include/SDL2/* dependencies/ios/ 2>/dev/null || true
           sed -i '' 's|#if __IPHONEOS__| #if 1|g' RSDKv4/RetroEngine.hpp
           sed -i '' 's|<Vorbis/vorbisfile.h>|<vorbis/vorbisfile.h|g' RSDKv4/RetroEngine.hpp
-          xcodebuild -project "RSDKv4 ios.xcodeproj" -alltargets -configuration Release -sdk iphoneos SYMROOT=build CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO OTHER_CFLAGS="-I$PWD/dependencies/ios -I$PWD/RSDKv4/NativeObjects -I$PWD/$NATIVE_DIR -include stdint.h -DSint16=int16_t -include vorbis/vorbisfile.h -I$PWD/deps-install/include/SDL2 -include OpenGLES/ES1/gl.h" OTHER_LDFLAGS="-L$PWD/deps-install/lib -lSDL2 -lSDL2main -lvorbisfile -lvorbis -logg -ltinyxml2" build
+          sed -i '' '1s|^|extern "C" const char *getDocumentsPath();|n|' RSDKv4/Userdata.cpp
+          xcodebuild -project "RSDKv4 ios.xcodeproj" -alltargets -configuration Release -sdk iphoneos SYMROOT=build CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO OTHER_CFLAGS="-I$PWD/dependencies/ios -I$PWD/RSDKv4/NativeObjects -I$PWD/$NATIVE_DIR -include stdint.h -DSint16=int16_t -DSDL_HINT_WINRT_HANDLE_BACK_BUTTON='\"SDL_WINRT_HANDLE_BACK_BUTTON\"' -include vorbis/vorbisfile.h -I$PWD/deps-install/include/SDL2 -include OpenGLES/ES1/gl.h" OTHER_LDFLAGS="-L$PWD/deps-install/lib -lSDL2 -lSDL2main -lvorbisfile -lvorbis -logg -ltinyxml2" build
 
       #- name: "package ipa"
       - run: |
