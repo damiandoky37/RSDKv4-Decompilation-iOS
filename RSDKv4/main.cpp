@@ -54,7 +54,7 @@ int main(int argc, char *argv[])
     parseArguments(argc, argv);
 #endif
 
-    SDL_SetHint(SDL_HINT_WINRT_HANDLE_BACK_BUTTON, "1");
+    //SDL_SetHint(SDL_HINT_WINRT_HANDLE_BACK_BUTTON, "1");
     Engine.Init();
     Engine.Run();
 
